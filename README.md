@@ -2,6 +2,8 @@
 
 An MIT-licensed adaptation of [aaldrich29/gridfinity-workshop](https://github.com/aaldrich29/gridfinity-workshop) for ChatGPT and Codex, with full-engine OpenSCAD generation, image-calibrated custom tool bins, print-bed-aware component export, mesh validation, and a limited basic offline fallback.
 
+**[Download the ready-to-install skill ZIP (v1.0.0)](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/gridfinity-workshop-v1.0.0.zip)** — [Latest release](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/latest) · [SHA-256 checksum](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/SHA256SUMS.txt)
+
 ![Custom pliers insert generated from a calibrated real photograph](validation/examples/pliers_bin.png)
 
 ## Features
@@ -21,20 +23,19 @@ Choose the installation method for your environment:
 | Environment | Installation | Invoke |
 |---|---|---|
 | ChatGPT (where standalone skill upload is available) | Upload the skill package in Plugins → Skills | `@gridfinity-workshop` |
-| Codex CLI or IDE extension | Clone into your local skills directory | `$gridfinity-workshop` |
-| Codex project only | Clone into the project's `.agents/skills/` directory | `$gridfinity-workshop` |
+| Codex CLI or IDE extension | Extract release ZIP or clone into your local skills directory | `$gridfinity-workshop` |
+| Codex project only | Extract release ZIP or clone into the project's `.agents/skills/` directory | `$gridfinity-workshop` |
 | Direct terminal use | Clone anywhere and run the included scripts | Command-line arguments |
 
 ### 1. Install in ChatGPT
 
-1. Open this GitHub repository and select **Code → Download ZIP**.
-2. Extract the download. Review the source and license before installing.
-3. Package the skill folder itself as a ZIP, with `SKILL.md`, `scripts/`, `references/`, `assets/`, `agents/` and `LICENSE` together inside `gridfinity-workshop/`. Do not upload only `SKILL.md`: the advanced features require its supporting files.
-4. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer** and select the ZIP.
-5. Wait for the scan and review any warnings. Verify **Gridfinity Workshop** appears among your installed skills.
-6. In a chat, type `@` and select **Gridfinity Workshop** if the skill selector is available. You can also ask ChatGPT to use the installed skill by name.
+1. Download the [ready-to-install skill ZIP (v1.0.0)](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/gridfinity-workshop-v1.0.0.zip) from the release assets. Do not use GitHub's automatically generated source-code ZIP; no extraction or repackaging is needed for ChatGPT.
+2. Review the source and license before installing. The release archive contains the complete `gridfinity-workshop/` skill directory.
+3. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer** and select the downloaded ZIP.
+4. Wait for the scan and review any warnings. Verify **Gridfinity Workshop** appears among your installed skills.
+5. In a chat, type `@` and select **Gridfinity Workshop** if the skill selector is available. You can also ask ChatGPT to use the installed skill by name.
 
-To create a minimal upload package from a local Git checkout, run:
+To build a minimal upload package yourself instead of using the release ZIP, run:
 
 ```bash
 git clone https://github.com/Dr1zak/gridfinity-workshop-codex.git
@@ -44,7 +45,7 @@ git archive --format=zip --prefix=gridfinity-workshop/ \
   SKILL.md LICENSE agents assets references scripts
 ```
 
-This excludes the test fixtures, validation outputs, Git history and any untracked local files. Alternatively, use the ZIP workflow above without the terminal.
+This excludes the test fixtures, validation outputs, Git history and any untracked local files. The prebuilt [release ZIP](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/gridfinity-workshop-v1.0.0.zip) is recommended for most users.
 
 **Availability:** Skill upload and standalone skill access depend on your account, workspace settings and ChatGPT surface. If you do not see the Skills upload option, check your workspace settings or use the desktop app where standalone skills are supported. Installing the skill does not automatically grant shell, internet, or CAD execution access. See [OpenAI's ChatGPT skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [Build skills](https://learn.chatgpt.com/docs/build-skills).
 
@@ -56,7 +57,9 @@ For a custom tool bin, attach an overhead photo of the tools on a printed tracin
 
 ### 2. Install in Codex CLI or IDE extension
 
-Install once for all projects (Linux/macOS; also usable from WSL):
+**From the release ZIP:** Download the [ready-to-install ZIP (v1.0.0)](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/gridfinity-workshop-v1.0.0.zip) and extract its `gridfinity-workshop/` directory into `~/.agents/skills/` (all projects) or `.agents/skills/` inside the target project. Confirm that `gridfinity-workshop/SKILL.md` is directly under your chosen skills directory. Choose only one method/scope to avoid duplicate skills.
+
+**From Git:** Install once for all projects (Linux/macOS; also usable from WSL):
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
