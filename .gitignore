@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+output/
+outputs/
+tests/cad-matrix/
+tests/cad_matrix_results.json
+gridfinity_defaults.json
+.DS_Store

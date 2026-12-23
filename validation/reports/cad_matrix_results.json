@@ -1,0 +1,1185 @@
+[
+  {
+    "case": "aa_holder",
+    "elapsed_s": 4.63,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "custom",
+      "itemholder_known_batteries": "aa",
+      "width": [
+        2,
+        0
+      ],
+      "depth": [
+        1,
+        0
+      ],
+      "itemholder_known_cell_batteries": "custom",
+      "itemholder_known_cards": "custom",
+      "itemholder_known_cartridges": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 48769.3,
+    "status": "PASS"
+  },
+  {
+    "case": "advanced_cup",
+    "elapsed_s": 5.74,
+    "returncode": 0,
+    "generator": "gridfinity_basic_cup.scad",
+    "backend": "manifold",
+    "params": {
+      "sub_pitch": 2,
+      "lip_style": "normal",
+      "enable_magnets": true,
+      "enable_screws": true,
+      "magnet_size": [
+        6.5,
+        2.4
+      ],
+      "width": [
+        2.5,
+        0
+      ],
+      "depth": [
+        2.0,
+        0
+      ],
+      "height": [
+        4.0,
+        0
+      ],
+      "vertical_chambers": 3,
+      "horizontal_chambers": 2,
+      "label_style": "normal",
+      "fingerslide": "rounded"
+    },
+    "size_mm": [
+      104.49,
+      83.5,
+      31.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        104.49,
+        83.5,
+        31.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 77426.77,
+    "status": "PASS"
+  },
+  {
+    "case": "baseplate_hardware",
+    "elapsed_s": 3.22,
+    "returncode": 0,
+    "generator": "gridfinity_baseplate.scad",
+    "backend": "manifold",
+    "params": {
+      "Width": [
+        3.0,
+        0
+      ],
+      "Depth": [
+        2.0,
+        0
+      ],
+      "Enable_Magnets": true,
+      "Magnet_Size": [
+        6.5,
+        2.4
+      ],
+      "Corner_Screw_Enabled": true
+    },
+    "size_mm": [
+      126.0,
+      84.0,
+      9.8
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        126.0,
+        84.0,
+        9.8
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 42699.5,
+    "status": "PASS"
+  },
+  {
+    "case": "cartridge_holder",
+    "elapsed_s": 5.56,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "custom",
+      "itemholder_known_cartridges": "nintendoswitch",
+      "itemholder_known_batteries": "custom",
+      "itemholder_known_cell_batteries": "custom",
+      "itemholder_known_cards": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 39402.55,
+    "status": "PASS"
+  },
+  {
+    "case": "chess",
+    "elapsed_s": 3.14,
+    "returncode": 0,
+    "generator": "gridfinity_chess.scad",
+    "backend": "manifold",
+    "params": {},
+    "size_mm": [
+      38.98,
+      38.98,
+      3.49
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        38.98,
+        38.98,
+        3.49
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 4834.23,
+    "status": "PASS"
+  },
+  {
+    "case": "coin_cell",
+    "elapsed_s": 6.0,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "custom",
+      "itemholder_known_cell_batteries": "cr2032",
+      "width": [
+        2,
+        0
+      ],
+      "itemholder_known_batteries": "custom",
+      "itemholder_known_cards": "custom",
+      "itemholder_known_cartridges": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 48634.95,
+    "status": "PASS"
+  },
+  {
+    "case": "drawer_chest",
+    "elapsed_s": 2.5,
+    "returncode": 0,
+    "generator": "gridfinity_drawers.scad",
+    "backend": "manifold",
+    "params": {
+      "drawer_inner_width": 2,
+      "drawer_inner_depth": 2,
+      "drawer_count": 2,
+      "render_choice": "chest"
+    },
+    "size_mm": [
+      92.75,
+      90.75,
+      80.8
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        92.75,
+        90.75,
+        80.8
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 67946.12,
+    "status": "PASS"
+  },
+  {
+    "case": "drawer_insert",
+    "elapsed_s": 3.58,
+    "returncode": 0,
+    "generator": "gridfinity_drawers.scad",
+    "backend": "manifold",
+    "params": {
+      "drawer_inner_width": 2,
+      "drawer_inner_depth": 2,
+      "drawer_count": 2,
+      "render_choice": "onedrawer"
+    },
+    "size_mm": [
+      88.25,
+      98.25,
+      36.9
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        88.25,
+        98.25,
+        36.9
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 52341.54,
+    "status": "PASS"
+  },
+  {
+    "case": "drawer_split",
+    "elapsed_s": 3.25,
+    "returncode": 0,
+    "generator": "gridfinity_baseplate.scad",
+    "backend": "manifold",
+    "params": {
+      "Width": [
+        6.0,
+        0
+      ],
+      "Depth": [
+        5.0,
+        0
+      ],
+      "Enable_Magnets": false,
+      "Magnet_Size": [
+        6.5,
+        2.4
+      ],
+      "build_plate_enabled": "enabled",
+      "build_plate_size": [
+        220,
+        220
+      ],
+      "outer_Width": [
+        0,
+        343
+      ],
+      "outer_Depth": [
+        0,
+        272
+      ]
+    },
+    "size_mm": [
+      418.5,
+      383.0,
+      4.0
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 4,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        213.5,
+        199.0,
+        4.0
+      ],
+      [
+        213.5,
+        73.0,
+        4.0
+      ],
+      [
+        129.5,
+        199.0,
+        4.0
+      ],
+      [
+        129.5,
+        73.0,
+        4.0
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 199668.43,
+    "status": "PASS"
+  },
+  {
+    "case": "glue_stick",
+    "elapsed_s": 2.05,
+    "returncode": 0,
+    "generator": "gridfinity_glue_stick.scad",
+    "backend": "manifold",
+    "params": {},
+    "size_mm": [
+      41.5,
+      41.5,
+      38.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        41.5,
+        41.5,
+        38.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 35560.74,
+    "status": "PASS"
+  },
+  {
+    "case": "hex_bits",
+    "elapsed_s": 5.14,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "1/4hexshank",
+      "width": [
+        2,
+        0
+      ],
+      "depth": [
+        1,
+        0
+      ],
+      "itemholder_known_batteries": "custom",
+      "itemholder_known_cell_batteries": "custom",
+      "itemholder_known_cards": "custom",
+      "itemholder_known_cartridges": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 40878.0,
+    "status": "PASS"
+  },
+  {
+    "case": "irregular_dividers",
+    "elapsed_s": 5.72,
+    "returncode": 0,
+    "generator": "gridfinity_basic_cup.scad",
+    "backend": "manifold",
+    "params": {
+      "sub_pitch": 1,
+      "lip_style": "normal",
+      "enable_magnets": false,
+      "enable_screws": false,
+      "magnet_size": [
+        6.5,
+        2.4
+      ],
+      "width": [
+        3.0,
+        0
+      ],
+      "depth": [
+        2.0,
+        0
+      ],
+      "height": [
+        4.0,
+        0
+      ],
+      "vertical_irregular_subdivisions": true,
+      "vertical_separator_config": "10.5|42|73.5",
+      "vertical_chambers": 4
+    },
+    "size_mm": [
+      125.49,
+      83.5,
+      31.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        125.49,
+        83.5,
+        31.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 70774.38,
+    "status": "PASS"
+  },
+  {
+    "case": "lid",
+    "elapsed_s": 2.83,
+    "returncode": 0,
+    "generator": "gridfinity_lid.scad",
+    "backend": "manifold",
+    "params": {
+      "width": [
+        2,
+        0
+      ],
+      "depth": [
+        1,
+        0
+      ]
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      8.62
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        8.62
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 15704.03,
+    "status": "PASS"
+  },
+  {
+    "case": "marble",
+    "elapsed_s": 4.33,
+    "returncode": 0,
+    "generator": "gridfinity_marble.scad",
+    "backend": "manifold",
+    "params": {},
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 58608.33,
+    "status": "PASS"
+  },
+  {
+    "case": "patterned_walls",
+    "elapsed_s": 4.87,
+    "returncode": 0,
+    "generator": "gridfinity_basic_cup.scad",
+    "backend": "manifold",
+    "params": {
+      "sub_pitch": 1,
+      "lip_style": "normal",
+      "enable_magnets": false,
+      "enable_screws": false,
+      "magnet_size": [
+        6.5,
+        2.4
+      ],
+      "width": [
+        2.0,
+        0
+      ],
+      "depth": [
+        2.0,
+        0
+      ],
+      "height": [
+        5.0,
+        0
+      ],
+      "wallpattern_enabled": true,
+      "wallpattern_style": "hexgrid"
+    },
+    "size_mm": [
+      83.49,
+      83.5,
+      38.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.49,
+        83.5,
+        38.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 42887.01,
+    "status": "PASS"
+  },
+  {
+    "case": "removable_walls",
+    "elapsed_s": 45.2,
+    "returncode": 0,
+    "generator": "gridfinity_bin_removable_walls.scad",
+    "backend": "cgal",
+    "params": {},
+    "size_mm": [
+      395.2,
+      165.1,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 37,
+    "all_parts_bed_fit": true,
+    "warnings": [
+      "Manifold mesh was not watertight; regenerated using CGAL."
+    ],
+    "component_bounds_mm": [
+      [
+        17.22,
+        34.78,
+        14.3
+      ],
+      [
+        9.72,
+        34.78,
+        14.3
+      ],
+      [
+        2.22,
+        34.78,
+        14.3
+      ],
+      [
+        79.78,
+        17.22,
+        14.3
+      ],
+      [
+        79.78,
+        9.72,
+        14.3
+      ],
+      [
+        79.78,
+        2.22,
+        14.3
+      ],
+      [
+        83.49,
+        41.5,
+        24.74
+      ],
+      [
+        12.28,
+        7.5,
+        14.3
+      ],
+      [
+        19.78,
+        7.5,
+        14.3
+      ],
+      [
+        27.28,
+        7.5,
+        14.3
+      ],
+      [
+        34.78,
+        7.5,
+        14.3
+      ],
+      [
+        42.28,
+        7.5,
+        14.3
+      ],
+      [
+        49.78,
+        7.5,
+        14.3
+      ],
+      [
+        57.28,
+        7.5,
+        14.3
+      ],
+      [
+        64.78,
+        7.5,
+        14.3
+      ],
+      [
+        72.28,
+        7.5,
+        14.3
+      ],
+      [
+        79.78,
+        7.5,
+        14.3
+      ],
+      [
+        12.28,
+        5.0,
+        14.3
+      ],
+      [
+        19.78,
+        5.0,
+        14.3
+      ],
+      [
+        27.28,
+        5.0,
+        14.3
+      ],
+      [
+        34.78,
+        5.0,
+        14.3
+      ],
+      [
+        42.28,
+        5.0,
+        14.3
+      ],
+      [
+        49.78,
+        5.0,
+        14.3
+      ],
+      [
+        57.28,
+        5.0,
+        14.3
+      ],
+      [
+        64.78,
+        5.0,
+        14.3
+      ],
+      [
+        72.28,
+        5.0,
+        14.3
+      ],
+      [
+        79.78,
+        5.0,
+        14.3
+      ],
+      [
+        12.28,
+        2.22,
+        14.3
+      ],
+      [
+        19.78,
+        2.22,
+        14.3
+      ],
+      [
+        27.28,
+        2.22,
+        14.3
+      ],
+      [
+        34.78,
+        2.22,
+        14.3
+      ],
+      [
+        42.28,
+        2.22,
+        14.3
+      ],
+      [
+        49.78,
+        2.22,
+        14.3
+      ],
+      [
+        57.28,
+        2.22,
+        14.3
+      ],
+      [
+        64.78,
+        2.22,
+        14.3
+      ],
+      [
+        72.28,
+        2.22,
+        14.3
+      ],
+      [
+        79.78,
+        2.22,
+        14.3
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 124506.99,
+    "status": "PASS"
+  },
+  {
+    "case": "router_bits",
+    "elapsed_s": 4.85,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "1/4shank",
+      "itemholder_known_batteries": "custom",
+      "itemholder_known_cell_batteries": "custom",
+      "itemholder_known_cards": "custom",
+      "itemholder_known_cartridges": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      31.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        31.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 66431.61,
+    "status": "PASS"
+  },
+  {
+    "case": "sd_holder",
+    "elapsed_s": 4.61,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "custom",
+      "itemholder_known_cards": "sd",
+      "width": [
+        2,
+        0
+      ],
+      "depth": [
+        1,
+        0
+      ],
+      "itemholder_known_batteries": "custom",
+      "itemholder_known_cell_batteries": "custom",
+      "itemholder_known_cartridges": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      31.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        31.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 60215.01,
+    "status": "PASS"
+  },
+  {
+    "case": "sieve",
+    "elapsed_s": 4.69,
+    "returncode": 0,
+    "generator": "gridfinity_sieve.scad",
+    "backend": "manifold",
+    "params": {},
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 12123.71,
+    "status": "PASS"
+  },
+  {
+    "case": "silverware",
+    "elapsed_s": 5.28,
+    "returncode": 0,
+    "generator": "gridfinity_silverware.scad",
+    "backend": "manifold",
+    "params": {
+      "number_of_utensils": 2,
+      "height": [
+        3,
+        0
+      ]
+    },
+    "size_mm": [
+      125.49,
+      251.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        125.49,
+        251.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 181759.83,
+    "status": "PASS"
+  },
+  {
+    "case": "sliding_lid",
+    "elapsed_s": 3.62,
+    "returncode": 0,
+    "generator": "gridfinity_sliding_lid.scad",
+    "backend": "manifold",
+    "params": {
+      "width": [
+        2,
+        0
+      ],
+      "depth": [
+        1,
+        0
+      ]
+    },
+    "size_mm": [
+      187.92,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 2,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.49,
+        41.5,
+        24.74
+      ],
+      [
+        82.35,
+        40.34,
+        1.9
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 38961.79,
+    "status": "PASS"
+  },
+  {
+    "case": "sliding_lid_cup",
+    "elapsed_s": 4.38,
+    "returncode": 0,
+    "generator": "gridfinity_basic_cup.scad",
+    "backend": "manifold",
+    "params": {
+      "sub_pitch": 1,
+      "lip_style": "normal",
+      "enable_magnets": false,
+      "enable_screws": false,
+      "magnet_size": [
+        6.5,
+        2.4
+      ],
+      "width": [
+        2.0,
+        0
+      ],
+      "depth": [
+        1.0,
+        0
+      ],
+      "height": [
+        4.0,
+        0
+      ],
+      "sliding_lid_enabled": true
+    },
+    "size_mm": [
+      83.49,
+      41.5,
+      31.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.49,
+        41.5,
+        31.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 23294.45,
+    "status": "PASS"
+  },
+  {
+    "case": "sockets",
+    "elapsed_s": 2.43,
+    "returncode": 0,
+    "generator": "gridfinity_socket_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "part": 6
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 66792.23,
+    "status": "PASS"
+  },
+  {
+    "case": "tray",
+    "elapsed_s": 5.66,
+    "returncode": 0,
+    "generator": "gridfinity_tray.scad",
+    "backend": "manifold",
+    "params": {
+      "width": [
+        2,
+        0
+      ],
+      "depth": [
+        2,
+        0
+      ],
+      "tray_vertical_compartments": 2,
+      "tray_horizontal_compartments": 2
+    },
+    "size_mm": [
+      83.5,
+      83.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        83.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 68656.75,
+    "status": "PASS"
+  },
+  {
+    "case": "usb_holder",
+    "elapsed_s": 5.94,
+    "returncode": 0,
+    "generator": "gridfinity_item_holder.scad",
+    "backend": "manifold",
+    "params": {
+      "itemholder_known_tools": "custom",
+      "itemholder_known_cards": "usbc",
+      "itemholder_known_batteries": "custom",
+      "itemholder_known_cell_batteries": "custom",
+      "itemholder_known_cartridges": "custom"
+    },
+    "size_mm": [
+      83.5,
+      41.5,
+      24.74
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        83.5,
+        41.5,
+        24.74
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 41960.65,
+    "status": "PASS"
+  },
+  {
+    "case": "vertical_divider",
+    "elapsed_s": 6.11,
+    "returncode": 0,
+    "generator": "gridfinity_vertical_divider.scad",
+    "backend": "manifold",
+    "params": {},
+    "size_mm": [
+      125.5,
+      83.5,
+      56.7
+    ],
+    "watertight": true,
+    "is_volume": true,
+    "components": 1,
+    "all_parts_bed_fit": true,
+    "warnings": [],
+    "component_bounds_mm": [
+      [
+        125.5,
+        83.5,
+        56.7
+      ]
+    ],
+    "all_parts_watertight": true,
+    "volume_mm3": 132698.0,
+    "status": "PASS"
+  }
+]

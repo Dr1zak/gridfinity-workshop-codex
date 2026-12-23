@@ -1,0 +1,170 @@
+{
+  "generator": "gridfinity_baseplate.scad",
+  "backend": "manifold",
+  "params": {
+    "Width": [
+      9,
+      0
+    ],
+    "Depth": [
+      6,
+      0
+    ],
+    "Enable_Magnets": false,
+    "Magnet_Size": [
+      6.5,
+      2.4
+    ],
+    "build_plate_enabled": "enabled",
+    "build_plate_size": [
+      180,
+      180
+    ],
+    "outer_Width": [
+      0,
+      381
+    ],
+    "outer_Depth": [
+      0,
+      279.4
+    ]
+  },
+  "size_mm": [
+    512.5,
+    342.7,
+    4.0
+  ],
+  "watertight": true,
+  "is_volume": true,
+  "components": 6,
+  "individual_parts": [
+    {
+      "size_mm": [
+        169.5,
+        139.7,
+        4.0
+      ],
+      "packed_bounds_mm": [
+        [
+          -84.0,
+          -63.0,
+          0.0
+        ],
+        [
+          85.49940000000001,
+          76.7004,
+          4.0
+        ]
+      ],
+      "bed_fit": true,
+      "watertight": true
+    },
+    {
+      "size_mm": [
+        169.5,
+        139.7,
+        4.0
+      ],
+      "packed_bounds_mm": [
+        [
+          -84.0,
+          140.00000000000003,
+          0.0
+        ],
+        [
+          85.49940000000001,
+          279.70040000000006,
+          4.0
+        ]
+      ],
+      "bed_fit": true,
+      "watertight": true
+    },
+    {
+      "size_mm": [
+        168.0,
+        139.7,
+        4.0
+      ],
+      "packed_bounds_mm": [
+        [
+          119.00000000000003,
+          -63.0,
+          0.0
+        ],
+        [
+          287.0,
+          76.7004,
+          4.0
+        ]
+      ],
+      "bed_fit": true,
+      "watertight": true
+    },
+    {
+      "size_mm": [
+        168.0,
+        139.7,
+        4.0
+      ],
+      "packed_bounds_mm": [
+        [
+          119.00000000000003,
+          140.00000000000003,
+          0.0
+        ],
+        [
+          287.0,
+          279.70040000000006,
+          4.0
+        ]
+      ],
+      "bed_fit": true,
+      "watertight": true
+    },
+    {
+      "size_mm": [
+        43.5,
+        139.7,
+        4.0
+      ],
+      "packed_bounds_mm": [
+        [
+          385.00000000000006,
+          -63.0,
+          0.0
+        ],
+        [
+          428.49940000000004,
+          76.7004,
+          4.0
+        ]
+      ],
+      "bed_fit": true,
+      "watertight": true
+    },
+    {
+      "size_mm": [
+        43.5,
+        139.7,
+        4.0
+      ],
+      "packed_bounds_mm": [
+        [
+          385.00000000000006,
+          140.00000000000003,
+          0.0
+        ],
+        [
+          428.49940000000004,
+          279.70040000000006,
+          4.0
+        ]
+      ],
+      "bed_fit": true,
+      "watertight": true
+    }
+  ],
+  "all_parts_bed_fit": true,
+  "warnings": []
+}

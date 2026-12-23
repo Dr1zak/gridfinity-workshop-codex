@@ -1,0 +1,14 @@
+interface:
+  display_name: Gridfinity Workshop
+  short_description: Design printable Gridfinity bins and tool holders
+  default_prompt: Use $gridfinity-workshop to design and validate a printable Gridfinity
+    organizer.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

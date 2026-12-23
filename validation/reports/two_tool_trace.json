@@ -1,0 +1,52 @@
+{
+ "photo": "tools_on_a4_mat.jpg",
+ "paper": "a4",
+ "markers_used": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "marker_error_mm": 0.05,
+ "print_scale": 0.9997,
+ "tools": [
+  {
+   "name": "Lineman pliers",
+   "length_mm": 162.0,
+   "width_mm": 56.3,
+   "area_mm2": 3672,
+   "outline": "Lineman_pliers_outline.json",
+   "check_image": "Lineman_pliers_check.jpg",
+   "mat_bbox_mm": [
+    26.0,
+    74.6,
+    124.1,
+    225.6
+   ],
+   "symmetric": true,
+   "symmetry_decided_by": "yes",
+   "mirror_iou": 0.9622,
+   "max_left_right_difference_mm": 1.75
+  },
+  {
+   "name": "Wrench",
+   "length_mm": 132.5,
+   "width_mm": 45.2,
+   "area_mm2": 2556,
+   "outline": "Wrench_outline.json",
+   "check_image": "Wrench_check.jpg",
+   "mat_bbox_mm": [
+    140.0,
+    48.0,
+    185.2,
+    180.2
+   ],
+   "symmetric": false,
+   "symmetry_decided_by": "no",
+   "mirror_iou": 0.8186,
+   "max_left_right_difference_mm": 10.89
+  }
+ ],
+ "warnings": [],
+ "overview_image": "trace_overview.jpg"
+}

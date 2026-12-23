@@ -1,0 +1,17 @@
+{
+  "name": "Adjustable wrench range",
+  "outline": "Adjustable_wrench_range_outline.json",
+  "width_mm": 62.6,
+  "length_mm": 168.0,
+  "poses": [
+    {
+      "outline": "open_pose_outline.json",
+      "dx": 2.78,
+      "dy": 0.21,
+      "rot_deg": 355.24,
+      "placed_by": "you",
+      "overlap_iou": 0.847
+    }
+  ],
+  "poses_image": "Adjustable_wrench_range_poses.png"
+}

@@ -1,0 +1,24 @@
+{
+  "generator": "gridfinity_silverware.scad",
+  "backend": "manifold",
+  "params": {
+    "number_of_utensils": 2,
+    "height": [
+      3,
+      0
+    ]
+  },
+  "size_mm": [
+    125.49,
+    251.5,
+    24.74
+  ],
+  "watertight": true,
+  "is_volume": true,
+  "components": 1,
+  "individual_parts": [],
+  "all_parts_bed_fit": false,
+  "warnings": [
+    "At least one physical part exceeds the configured 220 x 220 mm bed; split or resize."
+  ]
+}
