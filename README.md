@@ -40,9 +40,7 @@ To build a minimal upload package yourself instead of using the release ZIP, run
 ```bash
 git clone https://github.com/Dr1zak/gridfinity-workshop-codex.git
 cd gridfinity-workshop-codex
-git archive --format=zip --prefix=gridfinity-workshop/ \
-  --output=gridfinity-workshop.zip HEAD \
-  SKILL.md LICENSE agents assets references scripts
+python3 tools/build_release_zip.py --out dist
 ```
 
 This excludes the test fixtures, validation outputs, Git history and any untracked local files. The prebuilt [release ZIP](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/gridfinity-workshop-v1.0.0.zip) is recommended for most users.
@@ -173,6 +171,32 @@ Re-run the CAD matrix after setting the exports from setup:
 The runner creates local CAD outputs and a fresh JSON result under `tests/`; the committed historical results remain in `validation/reports/`.
 
 The fixture images and renders are digital examples. No physical fit or printer tolerance was tested. Photo-based pockets require measured thicknesses and visual confirmation of the traced contour.
+
+## Automated testing and release builds
+
+[GitHub Actions workflow](https://github.com/Dr1zak/gridfinity-workshop-codex/actions/workflows/skill-ci.yml)
+
+The workflow runs on pushes and pull requests to `main`, manual dispatch, and newly published GitHub releases. It installs the full CAD runtime, runs the 26-case CAD matrix and calibrated photo-to-bin regression suite (including adjustable tools, multi-tool pockets, small-bed splits, and all five tracing mat sizes), and builds a validated installable skill ZIP only after the tests pass. Failure diagnostics are available as workflow artifacts.
+
+To publish a new version, create a release from a commit containing the workflow and publish it. After the release workflow succeeds, the following assets are attached automatically:
+
+- `gridfinity-workshop.zip` — ready to upload into ChatGPT or extract into a Codex skills directory.
+- `SHA256SUMS.txt` — SHA-256 checksum for the ZIP.
+
+The release-only upload job has permission to write release assets; the test job has read-only repository access. The workflow does not overwrite conflicting assets. A newly published release may be visible before testing completes. The original v1.0.0 assets retain their existing filenames; new releases use the stable filename above. Find the current assets on the [latest release page](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/latest).
+
+To build the same validated archive locally from a committed checkout:
+
+```bash
+python3 tools/build_release_zip.py --out dist
+(cd dist && sha256sum --check SHA256SUMS.txt)
+```
+
+To re-run the photo regression suite locally after installing the CAD runtime and Poppler's `pdfinfo` utility:
+
+```bash
+"$GF_PYTHON" tests/run_photo_workflows.py
+```
 
 ## License and attribution
 

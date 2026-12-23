@@ -10,3 +10,5 @@ tests/cad-matrix/
 tests/cad_matrix_results.json
 gridfinity_defaults.json
 .DS_Store
+dist/
+tests/photo-results/

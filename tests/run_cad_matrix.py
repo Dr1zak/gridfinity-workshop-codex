@@ -38,7 +38,7 @@ def run(item):
  cmd=[sys.executable,str(script),*args,"--out",str(out),"--name",name]
  t=time.perf_counter()
  try:
-  proc=subprocess.run(cmd,capture_output=True,text=True,timeout=180)
+  proc=subprocess.run(cmd,capture_output=True,text=True,timeout=int(os.environ.get("GRIDFINITY_CASE_TIMEOUT","180")))
   (out/"logs.txt").write_text(proc.stdout+"\n"+proc.stderr)
   data={"case":name,"command":cmd,"elapsed_s":round(time.perf_counter()-t,2),"returncode":proc.returncode}
   if proc.returncode!=0: data.update(status="FAIL",error=proc.stderr[-2000:] or proc.stdout[-2000:])
@@ -56,7 +56,7 @@ def run(item):
   return data
  except Exception as e: return {"case":name,"status":"FAIL","error":repr(e)}
 results=[]
-with ThreadPoolExecutor(max_workers=3) as pool:
+with ThreadPoolExecutor(max_workers=int(os.environ.get("GRIDFINITY_TEST_WORKERS","3"))) as pool:
  for future in as_completed([pool.submit(run,item) for item in cases.items()]):
   r=future.result();results.append(r)
   print(r["case"],r["status"],r.get("size_mm"),"components",r.get("components"),"bed fit",r.get("all_parts_bed_fit"),str(r.get("error",""))[:350],flush=True)
