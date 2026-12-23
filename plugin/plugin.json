@@ -1,0 +1,59 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gridfinity-workshop",
+  "version": "1.1.0",
+  "description": "Design and validate printable Gridfinity storage, drawer baseplates, and calibrated photo-to-tool-bin inserts using an available local CAD runtime.",
+  "author": {
+    "name": "Salahudean Tohmeh",
+    "url": "https://github.com/Dr1zak"
+  },
+  "homepage": "https://github.com/Dr1zak/gridfinity-workshop-codex",
+  "repository": "https://github.com/Dr1zak/gridfinity-workshop-codex",
+  "license": "MIT",
+  "keywords": [
+    "gridfinity",
+    "3d-printing",
+    "cad",
+    "openscad",
+    "workshop",
+    "tool-organization",
+    "photo-tracing",
+    "stl",
+    "fdm",
+    "drawer-organizer"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "Gridfinity Workshop",
+        "shortDescription": "Design printable organizers",
+        "longDescription": "Design and make custom Gridfinity storage for workshops, electronics benches, toolboxes, and drawers. Generate standard and divided bins, baseplates, item holders, and multipart organizers sized for your printer. Trace tools from calibrated overhead photos on the included printable mats, review contours, and create custom pockets with selectable clearances and measured tool thicknesses. Export STL and editable CAD or trace files, inspect previews, and check mesh validity and print-bed fit. This independent, open-source skills-only plugin requires a compatible local execution environment for CAD. The full engine needs modern OpenSCAD, Python geometry and image packages, and Gridfinity Extended OpenSCAD. The user must authorize any dependency installation. Without those dependencies, only supported basic or reference workflows are available. Digital checks do not guarantee physical fit: measure the mat and tools and print a fit test before the final part.",
+        "developerName": "Salahudean Tohmeh",
+        "category": "Productivity",
+        "capabilities": [
+          "Gridfinity bin and baseplate design",
+          "Calibrated photo-to-tool-bin design",
+          "Printer-bed-aware component export",
+          "STL validation, previews and fit-check PDFs"
+        ],
+        "websiteURL": "https://github.com/Dr1zak/gridfinity-workshop-codex",
+        "supportURL": "https://github.com/Dr1zak/gridfinity-workshop-codex/blob/main/SUPPORT.md",
+        "privacyPolicyURL": "https://github.com/Dr1zak/gridfinity-workshop-codex/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/Dr1zak/gridfinity-workshop-codex/blob/main/TERMS.md",
+        "defaultPrompt": [
+          "Design a divided Gridfinity bin for my 220 × 220 mm print bed.",
+          "Fit a Gridfinity baseplate to my 380 × 270 mm drawer.",
+          "Trace my calibrated tool photo and design a custom pocket with a fit-test slice."
+        ],
+        "brandColor": "#157F80",
+        "brandColorDark": "#55D6BE",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "publication": {
+        "release_notes": "First directory-ready skills-only package. Includes the existing CAD and photo-to-bin workflows, local-execution requirements, and installation, privacy and physical-fit safeguards."
+      }
+    }
+  }
+}

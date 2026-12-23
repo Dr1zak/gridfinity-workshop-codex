@@ -4,6 +4,8 @@ An MIT-licensed adaptation of [aaldrich29/gridfinity-workshop](https://github.co
 
 **[Download the ready-to-install skill ZIP (v1.0.0)](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/gridfinity-workshop-v1.0.0.zip)** — [Latest release](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/latest) · [SHA-256 checksum](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/download/v1.0.0/SHA256SUMS.txt)
 
+**Official Plugin Directory submission package:** [Preparation and upload guide](plugin/SUBMISSION.md) · [Latest CI builds](https://github.com/Dr1zak/gridfinity-workshop-codex/actions/workflows/skill-ci.yml) (not yet listed in the public directory).
+
 ![Custom pliers insert generated from a calibrated real photograph](validation/examples/pliers_bin.png)
 
 ## Features
@@ -107,11 +109,20 @@ bash scripts/setup_env.sh --install
 
 Copy and run the three `export` lines printed by a successful setup in the active shell. If launching Codex locally, launch it from that shell when you want it to inherit those exports.
 
-The installer creates a private environment under `~/.gridfinity` instead of modifying system Python. It downloads a recent OpenSCAD snapshot, OpenCV with ArUco support, the Python geometry packages and the [Gridfinity Extended OpenSCAD](https://github.com/ostat/gridfinity_extended_openscad) library. On macOS or Windows, supply a compatible recent OpenSCAD version and the Python packages manually, or use an appropriate Linux/WSL environment. See [tested runtime](references/tested-runtime.md) for the exact validated versions.
+Authorize dependency downloads explicitly before running the installer. It does not install software on skill invocation. The installer creates a private environment under `~/.gridfinity` instead of modifying system Python. It downloads a recent OpenSCAD snapshot, OpenCV with ArUco support, the Python geometry packages and the [Gridfinity Extended OpenSCAD](https://github.com/ostat/gridfinity_extended_openscad) library. On macOS or Windows, supply a compatible recent OpenSCAD version and the Python packages manually, or use an appropriate Linux/WSL environment. See [tested runtime](references/tested-runtime.md) for the exact validated versions.
 
 - A ChatGPT or remote Codex executor is separate from your local machine. A fresh executor may need setup again.
 - If dependency downloads or shell access are unavailable, the skill can provide the bundled mats and a limited offline workflow where supported. It will not claim to have generated or validated CAD without the necessary tools.
 - The included preview and fit-test outputs are digital checks, not a guarantee of physical fit.
+
+## Official ChatGPT and Codex Plugin Directory package
+
+The repository now also builds a separate portable, skills-only plugin for submission to the shared official Plugin Directory. The manifest is [plugin/plugin.json](plugin/plugin.json); the builder copies the canonical skill into the plugin so both distributions use the same implementation. It declares local execution as required, includes no MCP server or hooks, and documents its privacy and runtime boundaries.
+
+- **Standalone skill:** `gridfinity-workshop.zip` — upload through the Skills interface or extract into the Codex skill directory.
+- **Directory plugin:** `gridfinity-workshop-plugin.zip` — upload through [OpenAI Platform → Plugins](https://platform.openai.com/plugins) for publisher verification and review, or extract into a local test marketplace. Do not upload this ZIP through the standalone Skills upload interface.
+
+See the [submission and clean desktop test guide](plugin/SUBMISSION.md), [privacy policy](PRIVACY.md), [support](SUPPORT.md), and [terms of use](TERMS.md). This package has not been approved or listed by OpenAI. A verified publisher must submit it and address any platform scan findings. The desktop-only declaration reflects the local CAD dependencies; full CAD is not guaranteed in a web/mobile executor.
 
 ## Use the skill
 
@@ -176,21 +187,26 @@ The fixture images and renders are digital examples. No physical fit or printer 
 
 [GitHub Actions workflow](https://github.com/Dr1zak/gridfinity-workshop-codex/actions/workflows/skill-ci.yml)
 
-The workflow runs on pushes and pull requests to `main`, manual dispatch, and newly published GitHub releases. It installs the full CAD runtime, runs the 26-case CAD matrix and calibrated photo-to-bin regression suite (including adjustable tools, multi-tool pockets, small-bed splits, and all five tracing mat sizes), and builds a validated installable skill ZIP only after the tests pass. Failure diagnostics are available as workflow artifacts.
+The workflow runs on pushes and pull requests to `main`, manual dispatch, and newly published GitHub releases. It installs the full CAD runtime, runs the 26-case CAD matrix and calibrated photo-to-bin regression suite (including adjustable tools, multi-tool pockets, small-bed splits, and all five tracing mat sizes), builds both ZIP formats only after the tests pass, validates the plugin metadata and archive, verifies that the two packages contain identical skill files, and smoke-tests a freshly extracted plugin. Failure diagnostics are available as workflow artifacts.
 
 To publish a new version, create a release from a commit containing the workflow and publish it. After the release workflow succeeds, the following assets are attached automatically:
 
 - `gridfinity-workshop.zip` — ready to upload into ChatGPT or extract into a Codex skills directory.
-- `SHA256SUMS.txt` — SHA-256 checksum for the ZIP.
+- `gridfinity-workshop-plugin.zip` — portable skills-only directory-submission package.
+- `SHA256SUMS.txt` — SHA-256 checksums for both ZIPs.
 
-The release-only upload job has permission to write release assets; the test job has read-only repository access. The workflow does not overwrite conflicting assets. A newly published release may be visible before testing completes. The original v1.0.0 assets retain their existing filenames; new releases use the stable filename above. Find the current assets on the [latest release page](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/latest).
+The release-only upload job has permission to write release assets; the test job has read-only repository access. The workflow does not overwrite conflicting assets. A newly published release may be visible before testing completes. The original v1.0.0 assets retain their existing filenames; new releases use the stable filenames above. Find the current assets on the [latest release page](https://github.com/Dr1zak/gridfinity-workshop-codex/releases/latest).
 
-To build the same validated archive locally from a committed checkout:
+To build the validated archives locally from a committed checkout:
 
 ```bash
 python3 tools/build_release_zip.py --out dist
-(cd dist && sha256sum --check SHA256SUMS.txt)
+python3 tools/build_plugin_zip.py --out dist
+(cd dist && sha256sum --check SHA256SUMS.txt && sha256sum --check PLUGIN-SHA256SUMS.txt)
+python3 tests/check_plugin_package.py --dist dist --metadata-only
 ```
+
+The Plugin Directory package version follows a SemVer release tag in release builds; otherwise it uses the version in `plugin/plugin.json`. GitHub Actions does not submit to or publish in the official Plugin Directory.
 
 To re-run the photo regression suite locally after installing the CAD runtime and Poppler's `pdfinfo` utility:
 
