@@ -12,19 +12,123 @@ An MIT-licensed adaptation of [aaldrich29/gridfinity-workshop](https://github.co
 - CAD cutouts with configurable clearance, pocket depth and finger access; STL, SCAD, SVG, DXF, CSV, JSON, fit-check PDF and mesh renders.
 - Automatic Manifold-to-CGAL retry for invalid meshes and independent bed-fit checks.
 
-## Install and use
+## Install the skill
 
-The repository root is a self-contained agent skill. Use [SKILL.md](SKILL.md) as the skill instructions in ChatGPT or Codex. The complete directory (including scripts, references and assets) is required; the Markdown file alone is insufficient.
+The repository root is a complete agent skill. Its entrypoint is [SKILL.md](SKILL.md); the accompanying `scripts/`, `references/`, `assets/` and `agents/` folders must stay together.
 
-For a Linux x86_64 environment with permitted downloads, run from the repository root:
+Choose the installation method for your environment:
+
+| Environment | Installation | Invoke |
+|---|---|---|
+| ChatGPT (where standalone skill upload is available) | Upload the skill package in Plugins → Skills | `@gridfinity-workshop` |
+| Codex CLI or IDE extension | Clone into your local skills directory | `$gridfinity-workshop` |
+| Codex project only | Clone into the project's `.agents/skills/` directory | `$gridfinity-workshop` |
+| Direct terminal use | Clone anywhere and run the included scripts | Command-line arguments |
+
+### 1. Install in ChatGPT
+
+1. Open this GitHub repository and select **Code → Download ZIP**.
+2. Extract the download. Review the source and license before installing.
+3. Package the skill folder itself as a ZIP, with `SKILL.md`, `scripts/`, `references/`, `assets/`, `agents/` and `LICENSE` together inside `gridfinity-workshop/`. Do not upload only `SKILL.md`: the advanced features require its supporting files.
+4. In ChatGPT, open **Plugins → Skills → Add → Upload from your computer** and select the ZIP.
+5. Wait for the scan and review any warnings. Verify **Gridfinity Workshop** appears among your installed skills.
+6. In a chat, type `@` and select **Gridfinity Workshop** if the skill selector is available. You can also ask ChatGPT to use the installed skill by name.
+
+To create a minimal upload package from a local Git checkout, run:
+
+```bash
+git clone https://github.com/Dr1zak/gridfinity-workshop-codex.git
+cd gridfinity-workshop-codex
+git archive --format=zip --prefix=gridfinity-workshop/ \
+  --output=gridfinity-workshop.zip HEAD \
+  SKILL.md LICENSE agents assets references scripts
+```
+
+This excludes the test fixtures, validation outputs, Git history and any untracked local files. Alternatively, use the ZIP workflow above without the terminal.
+
+**Availability:** Skill upload and standalone skill access depend on your account, workspace settings and ChatGPT surface. If you do not see the Skills upload option, check your workspace settings or use the desktop app where standalone skills are supported. Installing the skill does not automatically grant shell, internet, or CAD execution access. See [OpenAI's ChatGPT skills guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [Build skills](https://learn.chatgpt.com/docs/build-skills).
+
+**Example ChatGPT prompt:**
+
+> @gridfinity-workshop Create a Gridfinity organizer for my 380 × 270 mm drawer. My printer has a 180 × 180 mm bed. Generate the baseplate segments and a 2 × 2 × 3U divided bin, validate the STLs and show previews.
+
+For a custom tool bin, attach an overhead photo of the tools on a printed tracing mat and give the measured tool thicknesses and printer bed dimensions. Ask ChatGPT to review the outline before generating CAD.
+
+### 2. Install in Codex CLI or IDE extension
+
+Install once for all projects (Linux/macOS; also usable from WSL):
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/Dr1zak/gridfinity-workshop-codex.git \
+  "$HOME/.agents/skills/gridfinity-workshop"
+```
+
+Or install for one project only, from that project's root:
+
+```bash
+mkdir -p .agents/skills
+git clone https://github.com/Dr1zak/gridfinity-workshop-codex.git \
+  .agents/skills/gridfinity-workshop
+```
+
+Choose one scope to avoid duplicate skill entries. Codex discovers skills in these directories (see the [official skill discovery guide](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)).
+
+Alternatively, in Codex, invoke the bundled `$skill-installer` and ask it to install the skill from the root of [this repository](https://github.com/Dr1zak/gridfinity-workshop-codex). If your installer cannot import a repository-root skill, use the explicit clone method above.
+
+In Codex CLI, start `codex` in your intended working directory. Type `$` to select Gridfinity Workshop, or open the `/skills` picker. In an IDE extension, use its skill selection interface or mention the skill directly in the prompt.
+
+**Example Codex prompt:**
+
+> $gridfinity-workshop Check the runtime dependencies, generate a 2 × 3 × 4U half-grid bin with dividers and a label shelf, and export a watertight STL and a render to output/.
+
+To update a Git-cloned user-scope installation:
+
+```bash
+git -C "$HOME/.agents/skills/gridfinity-workshop" pull --ff-only
+```
+
+For a project-scoped installation, run the same command targeting `.agents/skills/gridfinity-workshop`. If the skill is not selectable after installing, open a new session in the target project and verify that `SKILL.md` exists directly inside the skill directory.
+
+### 3. Set up the CAD runtime
+
+Skill installation and CAD dependency installation are separate steps. In ChatGPT or Codex, ask the skill to check its execution environment first:
+
+> Check the Gridfinity Workshop runtime. If required dependencies are missing and this environment permits installation, install them and run the CAD smoke test. Report any unavailable capabilities.
+
+To set up manually, open a terminal in the repository or installed skill directory. On Linux x86_64 with permitted downloads:
 
 ```bash
 bash scripts/setup_env.sh --check
-# Install only if needed:
+# Run only if the check reports missing dependencies:
 bash scripts/setup_env.sh --install
 ```
 
-Copy the three environment exports printed by the setup script into the active shell. The installer creates a private environment under `~/.gridfinity` rather than modifying system Python; it fetches a recent OpenSCAD snapshot and the [Gridfinity Extended OpenSCAD](https://github.com/ostat/gridfinity_extended_openscad) library. On macOS or Windows, provide a compatible OpenSCAD snapshot and the Python dependencies manually. A fresh executor may require installation again. See [tested runtime](references/tested-runtime.md) for the exact validated versions.
+Copy and run the three `export` lines printed by a successful setup in the active shell. If launching Codex locally, launch it from that shell when you want it to inherit those exports.
+
+The installer creates a private environment under `~/.gridfinity` instead of modifying system Python. It downloads a recent OpenSCAD snapshot, OpenCV with ArUco support, the Python geometry packages and the [Gridfinity Extended OpenSCAD](https://github.com/ostat/gridfinity_extended_openscad) library. On macOS or Windows, supply a compatible recent OpenSCAD version and the Python packages manually, or use an appropriate Linux/WSL environment. See [tested runtime](references/tested-runtime.md) for the exact validated versions.
+
+- A ChatGPT or remote Codex executor is separate from your local machine. A fresh executor may need setup again.
+- If dependency downloads or shell access are unavailable, the skill can provide the bundled mats and a limited offline workflow where supported. It will not claim to have generated or validated CAD without the necessary tools.
+- The included preview and fit-test outputs are digital checks, not a guarantee of physical fit.
+
+## Use the skill
+
+You can use natural-language requests in ChatGPT or Codex without needing to run individual Python commands.
+
+| Task | Example request after invoking the skill |
+|---|---|
+| Divided parts bin | Generate a 2 × 3 × 4U bin with six compartments, a label shelf and magnets. |
+| Drawer baseplate | Fit a 381 × 279.4 mm drawer using a 180 × 180 mm print bed. Export individual printable pieces. |
+| Photo-to-tool bin | Trace the attached calibrated photo, confirm each tool outline, and make a custom insert with finger scoops. |
+| Adjustable tool | Combine my closed and open wrench photos to create a range-of-motion pocket and fit-test slice. |
+| Validate a design | Check STL watertightness, positive volume, overall dimensions and bed fit; save a render. |
+
+For photo-based inserts, print the appropriate [tracing mat](#tracing-mats) at 100% actual size, measure its scale bar, take a clear overhead picture with all four markers visible, and provide measured tool thickness, drawer dimensions, build-plate size and clearance preferences. Review the trace, print a fit-test piece, then print the final bin.
+
+## Direct command-line examples
+
+The following script examples assume you are in the skill directory and that the runtime exports are set as described above.
 
 ### Generate a divided cup
 
